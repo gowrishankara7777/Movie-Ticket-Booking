@@ -17,8 +17,15 @@
     </header>
 
     <main class="container">
-      <h2 class="page-title">Now Showing</h2>
-      <p class="page-subtitle">Pick a movie to book your tickets</p>
+      <div class="title-row">
+        <div>
+          <h2 class="page-title">Now Showing</h2>
+          <p class="page-subtitle">Pick a movie to book your tickets</p>
+        </div>
+        <button type="button" id="pickOpenBtn" class="pick-open-btn">
+          🎲 Can't decide? Pick for me
+        </button>
+      </div>
 
       <div class="filter-row">
         <span class="filter-label">Language</span>
@@ -29,6 +36,26 @@
 
       <p class="no-results" id="noResults">No movies found.</p>
     </main>
+
+    <!-- "Pick for me" popup -->
+    <div class="pick-overlay" id="pickOverlay" hidden>
+      <div
+        class="pick-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="pickTitle"
+      >
+        <button
+          type="button"
+          class="pick-close"
+          id="pickCloseBtn"
+          aria-label="Close"
+        >
+          &times;
+        </button>
+        <div id="pickBody"></div>
+      </div>
+    </div>
 
     <script src="movies.js"></script>
   </body>
